@@ -9,7 +9,6 @@ The thirdman correlation search detects misappropriated credentials using an abs
 
 - About the thirdman
 - Release notes
-- Performance benchmarks
 - Support and resources
 
 ### INSTALLATION
@@ -24,12 +23,8 @@ The thirdman correlation search detects misappropriated credentials using an abs
 ### USER GUIDE
 
 - Key concepts
-- Data types
 - Lookups
 - Configure thirdman
-- Troubleshooting
-- Upgrade
-- Example Use Case-based Scenario
 
 ---
 
