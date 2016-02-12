@@ -96,7 +96,7 @@ Please post questions at <https://answers.splunk.com>, however this app is provi
 
 #### Hardware requirements
 
-The thirdman correlation search is platform agnostic.
+The thirdman correlation search is platform agnostic. It may require significant resources, but the exact requirements depend on a range of factors. The system requirements for the Splunk App for Enterprise Security can be used as a guide (http://docs.splunk.com/Documentation/ES/latest/Install).
 
 #### Software requirements
 
@@ -112,10 +112,6 @@ The following are optional:
 - Splunk App for Enterprise Security 3.2.2+
 
 The correlation search ("Access - Third Man Access Behaviour Detected - Rule"), is designed for the Splunk App for Enterprise Security (ES) 3.2.2+.
-
-#### Splunk Enterprise system requirements
-
-This app requires significant resources, but the exact requirements depend on a range of factors. The system requirements for the Splunk App for Enterprise Security can be used as a guide (http://docs.splunk.com/Documentation/ES/latest/Install).
 
 #### Installation steps
 
