@@ -74,49 +74,22 @@ Version 2.0.0 of the thirdman is compatible with:
 | Vendor Products | Optional: Splunk Enterprise Security 3.2.2 |
 | Lookup file changes | None |
 
-##### New features
-
-Version 2.0.0 includes the following new features:
-
-- None
-
-Version 1.0.1 includes the following new features:
-
-- Added Third Man Alert Template for those without the Splunk app for Enterprise Security
-
 ##### Fixed issues
 
 Version 2.0.0 of the thirdman fixes the following issues:
 
-- metadata was problematic
-
-Version 1.0.0 of the thirdman fixes the following issues:
-
-- None
+- searches now utilise datamodel acceleration using tstats/pivot instead of datamodel command
+- ES correlation search now uses built-in ASN lookup
+- dashboard improvements
+- ASN lookup updated
+- Bug in period eval fixed (thanks jme0)
+- ES correlation search moved into SA-ThirdMan app to resolve metadata issue
 
 ##### Known issues
 
 Version 2.0.0 of the thirdman has the following known issues:
 
 - None
-
-Version 1.0.0 of the thirdman has the following known issues:
-
-- It appears that the 'import' directive in ES' metadata may need to be modified to include the 'thirdman' app for the correlation search to appear in the ES 'Custom Searches' GUI.
-
-##### Third-party software attributions
-
-Version 2.0.0 of the thirdman incorporates the following third-party software or libraries.
-
-- None
-
-Version 1.0.0 of the thirdman incorporates the following third-party software or libraries.
-
-- None
-
-#### Performance benchmarks
-
-This app was developed using "The Audit Experiment" honeypot (https://github.com/doksu/splunk_auditd/wiki/The-Audit-Experiment). As with any app of this nature, it can require significant resources.
 
 ##### Support and resources
 
@@ -155,16 +128,13 @@ The correlation search ("Access - Third Man Access Behaviour Detected - Rule"), 
 
 This app requires significant resources, but the exact requirements depend on a range of factors. The system requirements for the Splunk App for Enterprise Security can be used as a guide (http://docs.splunk.com/Documentation/ES/latest/Install).
 
-#### Download
-
-The thirdman correlation search app is currently available here: https://github.com/doksu/thirdman and will be released on splunkbase.splunk.com after the Apptitude competition closes.
-
 #### Installation steps
 
 To install this app on your supported platform, follow these steps:
 
 1. Install this app on your search head/s (see more details below) as you would with any other app
-2. See instructions below for details on configuration
+2. If you wish to use the Enterprise Security correlation search, copy the SA-ThirdMan app from the appserver directory into your search heads' app folder
+3. See instructions below for details on configuration
 
 ##### Deploy to single server instance
 Steps are the same as above.
@@ -183,10 +153,6 @@ Please contact Splunk Support.
 ### Key concepts for thirdman
 
 Detection of third man events is predicated on the number of unique vectors a user has for a given successful authentication event, within a given time period. Unique vectors are: what the user logged into (dest), when they logged in (we use an abstraction of time - see search string), where they logged in from (not their IP address, but the name of the organisation that is responsible for the autonomous system governing their IP address) and lastly how they logged in (the app that was used, e.g. ssh). 
-
-### Data types
-
-None.
 
 ### Lookups
 
@@ -217,15 +183,3 @@ N.B. If the maximum size of static lookup files has not yet been increased from 
 [lookup]
 
 max_memtable_bytes=200000000
-
-### Troubleshoot thirdman
-
-***Problem***
-***Cause***
-***Resolution***
-
-### Upgrade thirdman
-
-### Example Use Case ###
-
-Simply install this app as you would any other, then use the 'Find the Third Man' dashboard to detect the historical use of misappropriated credentials. If you would like to be alerted of new third man events, see the alert configuration above.
