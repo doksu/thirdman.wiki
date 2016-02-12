@@ -158,13 +158,14 @@ The thirdman app does not require any configuration per se, however if you wish 
 To configure the third man alert:
 
 1. Use the 'Find the Third Man' dashboard to determine the optimal calibration for your alert (minimising false-positives)
+
 2.1. If you have ES, customise the correlation search ("Access - Third Man Access Behaviour Detected - Rule") and enable
+
 2.2. If you don't have ES, clone the "Third Man Alert Template" saved search and customise, as per your requirements
 
 To increase this app's efficacy, if your organisation has network "zones", it's recommended to replace the lookup's subnets your organisation uses with those zones. As a trivial example, if all your infrastructure were in 10.1.0.0/16, all client devices in 10.2.0.0/16 and all VPN clients in 10.3.0.0/16; remove the existing entry for 10.0.0.0/8 and replace it with those three entries. In this way, the autonomous system vector will have greater precision.
 
 N.B. If the maximum size of static lookup files has not yet been increased from the default in your environment, you will need to do so by adding a stanza such as this to limits.conf:
 
-[lookup]
-
-max_memtable_bytes=200000000
+    [lookup]
+    max_memtable_bytes=200000000
