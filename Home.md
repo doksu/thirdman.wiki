@@ -88,13 +88,7 @@ Version 2.0.0 of the thirdman has the following known issues:
 
 ##### Support and resources
 
-**Questions and answers**
-
-Please post questions to: answers.splunk.com
-
-**Support**
-
-This app is provided as is with no warranty, implied or otherwise; please see the LICENSE document for more information. Feedback about possible improvements and good news stories of how this app has helped your organisation are most welcome.
+Please post questions at <https://answers.splunk.com>, however this app is provided as is with no warranty, implied or otherwise; please see the LICENSE document for more information. Feedback about possible improvements and good news stories of how this app has helped your organisation are most welcome.
 
 ## INSTALLATION AND CONFIGURATION
 
