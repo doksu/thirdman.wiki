@@ -35,7 +35,7 @@ The thirdman correlation search detects misappropriated credentials using an abs
 | Author | Doug Brown |
 | --- | --- |
 | App Version | 2.0.0 |
-| Vendor Products | Optional: Splunk Enterprise Security 3.2.2 |
+| Vendor Products | Optional: Splunk Enterprise Security 3.2.2+ |
 | Has index-time operations | false |
 | Create an index | false |
 | Implements summarization | ES correlation search creates events in 'notable' summary index |
@@ -60,9 +60,9 @@ Version 2.0.0 of the thirdman is compatible with:
 
 | Splunk Enterprise versions | 6.2+ |
 | --- | --- |
-| CIM | 4.2 |
+| CIM | 4.2+ |
 | Platforms | Platform independent |
-| Vendor Products | Optional: Splunk Enterprise Security 3.2.2 |
+| Vendor Products | Optional: Splunk Enterprise Security 3.2.2+ |
 | Lookup file changes | None |
 
 ##### Fixed issues
