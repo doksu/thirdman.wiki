@@ -15,16 +15,11 @@ The thirdman correlation search detects misappropriated credentials using an abs
 
 - Hardware and software requirements
 - Installation steps
-- Deploy to single server instance
-- Deploy to distributed deployment with Search Head Pooling
-- Deploy to distributed deployment with Search Head Clustering
-- Deploy to Splunk Cloud 
 
 ### USER GUIDE
 
-- Key concepts
-- Lookups
 - Configure thirdman
+- Lookups
 
 ---
 
@@ -131,22 +126,6 @@ Please contact Splunk Support.
 
 ## USER GUIDE
 
-### Key concepts for thirdman
-
-Detection of third man events is predicated on the number of unique vectors a user has for a given successful authentication event, within a given time period. Unique vectors are: what the user logged into (dest), when they logged in (we use an abstraction of time - see search string), where they logged in from (not their IP address, but the name of the organisation that is responsible for the autonomous system governing their IP address) and lastly how they logged in (the app that was used, e.g. ssh). 
-
-### Lookups
-
-The thirdman contains 1 lookup file.
-
-**tm_asn**
-
-The tm_asn lookup provides an IPv4 CIDR notation Autonomous System lookup.
-
-- File location: ./lookups/tm_asn.csv
-- Lookup fields: ip
-- Lookup contents: ip, asn, autonomous_system
-
 ### Configure thirdman
 
 The thirdman app does not require any configuration per se, however if you wish to use the provided alert, calibration is required. Each organisation's expected patterns of user authentication behaviour are different. Organisations with strict policies around external access and working-hours (e.g. financial institutions), may choose to decrease the alert's threshold and search period. On the other hand, organisations with users that naturally exhibit greater variability in their expected authentication patterns and long seasonal fluctuations (e.g. universities), may find increasing the alert's threshold and extending the searches' duration yields better results. This app's dashboard can be used to determine the optimal search period and threshold for your organisation. The sensitivity of the alert can be modified by changing the unique_vectors predicate in the alert's where statement. A unique_vectors threshold of >2 would be considered normal, >3 low and >4 very low sensitivity.
@@ -165,3 +144,15 @@ N.B. If the maximum size of static lookup files has not yet been increased from 
 
     [lookup]
     max_memtable_bytes=200000000
+
+### Lookups
+
+The thirdman contains 1 lookup file.
+
+**tm_asn**
+
+The tm_asn lookup provides an IPv4 CIDR notation Autonomous System lookup.
+
+- File location: ./lookups/tm_asn.csv
+- Lookup fields: ip
+- Lookup contents: ip, asn, autonomous_system
