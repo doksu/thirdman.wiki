@@ -80,7 +80,7 @@ Version 2.0.0 of the thirdman fixes the following issues:
 
 Version 2.0.0 of the thirdman has the following known issues:
 
-- It's easy to export correlation searches from Enterprise Security but inporting third-party correlation searches such as the "Third Man Access Behaviour Detected" isn't yet documented and so can be somewhat unreliable. If using the ES correlation search, be sure to run the saved search that underpins ("Access - Third Man Access Behaviour Detected - Rule") it in the SA-ThirdMan app first with just the pivot command to check it returns authentication events. It seems due to strange namespace issues in ES, pivoting against the CIM sometimes doesn't work. If you experience this issue, please let me know as it will assist in taking this up with the vendor.
+- It's easy to export correlation searches from Enterprise Security but importing third-party correlation searches such as the "Third Man Access Behaviour Detected" isn't yet documented and so can be somewhat unreliable. If using the ES correlation search, be sure to run the saved search that underpins ("Access - Third Man Access Behaviour Detected - Rule") it in the SA-ThirdMan app first with just the pivot command to check it returns authentication events. It seems due to strange namespace issues in ES, pivoting against the CIM sometimes doesn't work. If you experience this issue, please let me know as it will assist in taking this up with the vendor.
 
 #### Support and resources
 
