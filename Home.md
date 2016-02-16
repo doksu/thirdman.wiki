@@ -9,6 +9,7 @@ The thirdman correlation search detects misappropriated credentials using an abs
 
 - About the thirdman
 - Release notes
+- Lookups
 - Support and resources
 
 ### INSTALLATION
@@ -19,7 +20,6 @@ The thirdman correlation search detects misappropriated credentials using an abs
 ### USER GUIDE
 
 - Configure thirdman
-- Lookups
 
 ---
 
@@ -29,7 +29,7 @@ The thirdman correlation search detects misappropriated credentials using an abs
 
 | Author | Doug Brown |
 | --- | --- |
-| App Version | 2.0.0 |
+| App Version | 2.0.1 |
 | Vendor Products | Optional: Splunk Enterprise Security 3.2.2+ |
 | Has index-time operations | false |
 | Create an index | false |
@@ -51,7 +51,7 @@ Most alerts of a similar nature use geographical topology lookups (known for bei
 
 ##### About this release
 
-Version 2.0.0 of the thirdman is compatible with:
+Version 2.0.1 of the thirdman is compatible with:
 
 | Splunk Enterprise versions | 6.2+ |
 | --- | --- |
@@ -61,6 +61,10 @@ Version 2.0.0 of the thirdman is compatible with:
 | Lookup file changes | None |
 
 ##### Fixed issues
+
+Version 2.0.1 of the thirdman fixes the following issues:
+
+- [Issue 6:](https://github.com/doksu/thirdman/issues/6) tstats/pivot does not provide a date_hour field as the datamodel command (used in version 1.0.x) does. In this way, the search was updated to include an eval creating the date_hour field.
 
 Version 2.0.0 of the thirdman fixes the following issues:
 
@@ -73,10 +77,21 @@ Version 2.0.0 of the thirdman fixes the following issues:
 
 ##### Known issues
 
-Version 2.0.0 of the thirdman has the following known issues:
+Version 2.0.1 of the thirdman has the following known issues:
 
-- [Issue 6: ](https://github.com/doksu/thirdman/issues/6)tstats/pivot does not provide a date_hour field as the datamodel command does. In this way, the search needs to be updated to include this eval immediately before the period eval calculation: | eval date_hour=strftime(_time,"%H")
 - It's easy to export correlation searches from Enterprise Security but importing third-party correlation searches such as the "Third Man Access Behaviour Detected" isn't yet documented and so can be somewhat unreliable. If using the ES correlation search, be sure to run the saved search that underpins ("Access - Third Man Access Behaviour Detected - Rule") it in the SA-ThirdMan app first with just the pivot command to check it returns authentication events. It seems due to strange namespace issues in ES, pivoting against the CIM sometimes doesn't work. If you experience this issue, please let me know as it will assist in taking this up with the vendor.
+
+#### Lookups
+
+The thirdman contains 1 lookup file.
+
+**tm_asn**
+
+The tm_asn lookup provides an IPv4 CIDR notation Autonomous System lookup.
+
+- File location: ./lookups/tm_asn.csv
+- Lookup fields: ip
+- Lookup contents: ip, asn, autonomous_system
 
 #### Support and resources
 
@@ -129,7 +144,14 @@ Please contact Splunk Support.
 
 ### Configure thirdman
 
-The thirdman app does not require any configuration per se, however if you wish to use the provided alert, calibration is required. Each organisation's expected patterns of user authentication behaviour are different. Organisations with strict policies around external access and working-hours (e.g. financial institutions), may choose to decrease the alert's threshold and search period. On the other hand, organisations with users that naturally exhibit greater variability in their expected authentication patterns and long seasonal fluctuations (e.g. universities), may find increasing the alert's threshold and extending the searches' duration yields better results. This app's dashboard can be used to determine the optimal search period and threshold for your organisation. The sensitivity of the alert can be modified by changing the unique_vectors predicate in the alert's where statement. A unique_vectors threshold of >2 would be considered normal, >3 low and >4 very low sensitivity.
+The thirdman app does not require any configuration per se, however if the maximum size of static lookup files has not yet been increased from the default in your environment, you will need to do so by adding a stanza such as this to limits.conf:
+
+    [lookup]
+    max_memtable_bytes=200000000
+
+To increase this app's efficacy, if your organisation has network "zones", it's recommended to replace the lookup's subnets your organisation uses with those zones. As a trivial example, if all your infrastructure were in 10.1.0.0/16, all client devices in 10.2.0.0/16 and all VPN clients in 10.3.0.0/16; remove the existing entry for 10.0.0.0/8 and replace it with those three entries. In this way, the autonomous system vector will have greater precision.
+
+Calibration is required if you wish to use the provided alert. Each organisation's expected patterns of user authentication behaviour are different. Organisations with strict policies around external access and working-hours (e.g. financial institutions), may choose to decrease the alert's threshold and search period. On the other hand, organisations with users that naturally exhibit greater variability in their expected authentication patterns and long seasonal fluctuations (e.g. universities), may find increasing the alert's threshold and extending the searches' duration yields better results. This app's dashboard can be used to determine the optimal search period and threshold for your organisation. The sensitivity of the alert can be modified by changing the unique_vectors predicate in the alert's where statement. A unique_vectors threshold of >2 would be considered normal, >3 low and >4 very low sensitivity.
 
 To configure the third man alert:
 
@@ -138,22 +160,3 @@ To configure the third man alert:
 2.1. If you have ES, customise the correlation search ("Access - Third Man Access Behaviour Detected - Rule") and enable
 
 2.2. If you don't have ES, clone the "Third Man Alert Template" saved search and customise, as per your requirements
-
-To increase this app's efficacy, if your organisation has network "zones", it's recommended to replace the lookup's subnets your organisation uses with those zones. As a trivial example, if all your infrastructure were in 10.1.0.0/16, all client devices in 10.2.0.0/16 and all VPN clients in 10.3.0.0/16; remove the existing entry for 10.0.0.0/8 and replace it with those three entries. In this way, the autonomous system vector will have greater precision.
-
-N.B. If the maximum size of static lookup files has not yet been increased from the default in your environment, you will need to do so by adding a stanza such as this to limits.conf:
-
-    [lookup]
-    max_memtable_bytes=200000000
-
-### Lookups
-
-The thirdman contains 1 lookup file.
-
-**tm_asn**
-
-The tm_asn lookup provides an IPv4 CIDR notation Autonomous System lookup.
-
-- File location: ./lookups/tm_asn.csv
-- Lookup fields: ip
-- Lookup contents: ip, asn, autonomous_system
