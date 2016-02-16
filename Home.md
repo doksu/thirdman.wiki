@@ -104,7 +104,7 @@ The following are optional:
 
 The correlation search ("Access - Third Man Access Behaviour Detected - Rule"), is designed for the Splunk App for Enterprise Security (ES) 3.2.2+.
 
-#### Installation steps
+### Installation steps
 
 To install this app on your supported platform, follow these steps:
 
