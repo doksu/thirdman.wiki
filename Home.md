@@ -9,16 +9,12 @@ The thirdman correlation search detects misappropriated credentials using an abs
 
 - About the thirdman
 - Release notes
-- Lookups
 - Support and resources
 
-### INSTALLATION
+### INSTALLATION AND CONFIGURATION
 
 - Hardware and software requirements
 - Installation steps
-
-### USER GUIDE
-
 - Configure thirdman
 
 ---
@@ -81,18 +77,6 @@ Version 2.0.1 of the thirdman has the following known issues:
 
 - It's easy to export correlation searches from Enterprise Security but importing third-party correlation searches such as the "Third Man Access Behaviour Detected" isn't yet documented and so can be somewhat unreliable. If using the ES correlation search, be sure to run the saved search that underpins ("Access - Third Man Access Behaviour Detected - Rule") it in the SA-ThirdMan app first with just the pivot command to check it returns authentication events. It seems due to strange namespace issues in ES, pivoting against the CIM sometimes doesn't work. If you experience this issue, please let me know as it will assist in taking this up with the vendor.
 
-#### Lookups
-
-The thirdman contains 1 lookup file.
-
-**tm_asn**
-
-The tm_asn lookup provides an IPv4 CIDR notation Autonomous System lookup.
-
-- File location: ./lookups/tm_asn.csv
-- Lookup fields: ip
-- Lookup contents: ip, asn, autonomous_system
-
 #### Support and resources
 
 Please post questions at <https://answers.splunk.com>, however this app is provided as is with no warranty, implied or otherwise; please see the LICENSE document for more information. Feedback about possible improvements and good news stories of how this app has helped your organisation are most welcome.
@@ -124,32 +108,23 @@ The correlation search ("Access - Third Man Access Behaviour Detected - Rule"), 
 
 To install this app on your supported platform, follow these steps:
 
-1. Install this app on your search head/s (see more details below) as you would with any other app
+1. Install this app on your search head/s as you would with any other app
 2. If you wish to use the Enterprise Security correlation search, copy the SA-ThirdMan app from the appserver directory into your search heads' app folder
-3. See instructions below for details on configuration
-
-##### Deploy to single server instance
-Steps are the same as above.
-
-##### Deploy to distributed deployment with Search Head Pooling
-This app should work in a Search Head Pool, however it has been deprecated by the vendor.
-
-##### Deploy to distributed deployment with Search Head Clustering
-Follow your normal app distribution practices using a search head cluster deployer server.
-
-##### Deploy to Splunk Cloud
-Please contact Splunk Support.
-
-## USER GUIDE
 
 ### Configure thirdman
 
-The thirdman app does not require any configuration per se, however if the maximum size of static lookup files has not yet been increased from the default in your environment, you will need to do so by adding a stanza such as this to limits.conf:
+#### Lookup size limit
+
+If the maximum size of static lookup files has not yet been increased from the default in your environment, you will need to do so by adding a stanza such as this to limits.conf:
 
     [lookup]
     max_memtable_bytes=200000000
 
+#### Lookup configuration
+
 To increase this app's efficacy, if your organisation has network "zones", it's recommended to replace the lookup's subnets your organisation uses with those zones. As a trivial example, if all your infrastructure were in 10.1.0.0/16, all client devices in 10.2.0.0/16 and all VPN clients in 10.3.0.0/16; remove the existing entry for 10.0.0.0/8 and replace it with those three entries. In this way, the autonomous system vector will have greater precision.
+
+#### Alert configuration
 
 Calibration is required if you wish to use the provided alert. Each organisation's expected patterns of user authentication behaviour are different. Organisations with strict policies around external access and working-hours (e.g. financial institutions), may choose to decrease the alert's threshold and search period. On the other hand, organisations with users that naturally exhibit greater variability in their expected authentication patterns and long seasonal fluctuations (e.g. universities), may find increasing the alert's threshold and extending the searches' duration yields better results. This app's dashboard can be used to determine the optimal search period and threshold for your organisation. The sensitivity of the alert can be modified by changing the unique_vectors predicate in the alert's where statement. A unique_vectors threshold of >2 would be considered normal, >3 low and >4 very low sensitivity.
 
@@ -157,6 +132,6 @@ To configure the third man alert:
 
 1. Use the 'Find the Third Man' dashboard to determine the optimal calibration for your alert (minimising false-positives)
 
-2.1. If you have ES, customise the correlation search ("Access - Third Man Access Behaviour Detected - Rule") and enable
+2.1. If you have ES, enable the "maxmind_geoip_asn_ipv4" and "maxmind_geoip_asn_ipv6" Threat Intelligence Downloads, check they've downloaded successfully, then customise the correlation search ("Access - Third Man Access Behaviour Detected - Rule") as per your requirements and enable
 
 2.2. If you don't have ES, clone the "Third Man Alert Template" saved search and customise, as per your requirements
