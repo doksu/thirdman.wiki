@@ -118,7 +118,7 @@ To install this app on your supported platform, follow these steps:
 If the maximum size of static lookup files has not yet been increased from the default in your environment, you will need to do so by adding a stanza such as this to limits.conf on both your search heads and indexers:
 
     [lookup]
-    max_memtable_bytes=200000000
+    max_memtable_bytes=20000000
 
 #### Lookup configuration
 
